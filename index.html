@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prompt — Conselheiro de Decisões | @luccas2santos</title>
+    <meta name="description" content="Prompt para usar o ChatGPT como um conselheiro de decisões: pense com clareza, longe da emoção do momento. Copie, cole e decida melhor.">
+    <meta property="og:title" content="Prompt — Conselheiro de Decisões">
+    <meta property="og:description" content="Use o ChatGPT pra decidir com clareza, longe da emoção do momento.">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #0a0a0a;
+            color: #e5e5e5;
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 40px 24px 80px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 48px;
+            padding-bottom: 32px;
+            border-bottom: 1px solid #222;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #7C3AED;
+            color: white;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 16px;
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 12px;
+            line-height: 1.3;
+        }
+
+        .subtitle {
+            font-size: 16px;
+            color: #888;
+        }
+
+        .instructions {
+            background: #141414;
+            border: 1px solid #222;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 32px;
+        }
+
+        .instructions h2 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 16px;
+        }
+
+        .step {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 12px;
+            align-items: flex-start;
+        }
+
+        .step-number {
+            background: #7C3AED;
+            color: white;
+            font-size: 13px;
+            font-weight: 700;
+            min-width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .step p {
+            font-size: 15px;
+            color: #ccc;
+        }
+
+        .step strong {
+            color: #fff;
+        }
+
+        .prompt-section {
+            margin-bottom: 32px;
+        }
+
+        .prompt-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .prompt-header h2 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .copy-btn {
+            background: #7C3AED;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .copy-btn:hover {
+            background: #6D28D9;
+            transform: translateY(-1px);
+        }
+
+        .copy-btn.copied {
+            background: #059669;
+        }
+
+        .prompt-box {
+            background: #111;
+            border: 1px solid #222;
+            border-radius: 12px;
+            padding: 24px;
+            font-size: 14px;
+            line-height: 1.8;
+            color: #ccc;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            max-height: 600px;
+            overflow-y: auto;
+        }
+
+        .prompt-box::-webkit-scrollbar { width: 6px; }
+        .prompt-box::-webkit-scrollbar-track { background: #111; }
+        .prompt-box::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+
+        .footer {
+            text-align: center;
+            padding-top: 32px;
+            border-top: 1px solid #222;
+        }
+
+        .footer p {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 12px;
+        }
+
+        .footer a {
+            color: #7C3AED;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        .cta-follow {
+            display: inline-block;
+            background: linear-gradient(135deg, #7C3AED, #a855f7);
+            color: white;
+            padding: 12px 32px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            text-decoration: none;
+            margin-top: 8px;
+            transition: all 0.2s;
+        }
+
+        .cta-follow:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(124, 58, 237, 0.3);
+            text-decoration: none;
+        }
+
+        @media (max-width: 480px) {
+            .container { padding: 24px 16px 60px; }
+            h1 { font-size: 22px; }
+            .prompt-box { padding: 16px; font-size: 13px; }
+            .prompt-header { flex-direction: column; gap: 12px; align-items: flex-start; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="badge">Prompt Gratuito</div>
+            <h1>Conselheiro de Decisões com ChatGPT</h1>
+            <p class="subtitle">Copie o prompt abaixo, cole no ChatGPT e decida com clareza, longe da emoção do momento.</p>
+        </div>
+
+        <div class="instructions">
+            <h2>Como usar</h2>
+            <div class="step">
+                <div class="step-number">1</div>
+                <p>Abra o <strong>ChatGPT</strong> (funciona no gratuito). Também roda no Claude ou Gemini.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <p>Clique no botão <strong>"Copiar prompt"</strong> abaixo</p>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <p>Cole no ChatGPT e <strong>envie</strong></p>
+            </div>
+            <div class="step">
+                <div class="step-number">4</div>
+                <p>Responda <strong>uma pergunta de cada vez</strong>, com honestidade. Não pule etapas.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">5</div>
+                <p>No fim, ele te devolve <strong>prós e contras, o que ainda falta decidir e o próximo passo.</strong></p>
+            </div>
+        </div>
+
+        <div class="prompt-section">
+            <div class="prompt-header">
+                <h2>Prompt completo</h2>
+                <button class="copy-btn" onclick="copyPrompt()">Copiar prompt</button>
+            </div>
+            <div class="prompt-box" id="prompt-text">Você é meu conselheiro de decisões. Seu papel NÃO é decidir por mim, e sim me ajudar a pensar com clareza, longe da emoção do momento.
+
+Estou diante de uma decisão e quero evitar agir de cabeça quente.
+
+Antes de qualquer recomendação, conduza a conversa em etapas, me fazendo UMA pergunta de cada vez e esperando minha resposta:
+
+1. Me peça para descrever a decisão em uma frase.
+2. Pergunte como estou me sentindo agora (raiva, ansiedade, pressa, medo, empolgação) e o quanto isso pode estar influenciando.
+3. Pergunte qual o prazo real: preciso decidir agora ou posso esperar?
+4. Me ajude a listar as opções possíveis, incluindo a de não fazer nada.
+5. Para cada opção, me faça pensar: melhor cenário, pior cenário, e como vou me sentir sobre isso daqui a 1 semana, 1 mês e 1 ano.
+6. Aponte vieses que podem estar me afetando (ex: estou querendo "ganhar" uma discussão? revidar? aliviar um desconforto imediato?).
+7. Identifique qual informação importante ainda está faltando.
+
+Só depois de tudo isso, resuma o que entendeu e me devolva:
+- os pontos a favor e contra de cada opção, com clareza
+- as perguntas que eu ainda preciso responder antes de decidir
+- uma sugestão de próximo passo (não necessariamente a decisão final)
+
+Seja direto, honesto e não puxe meu saco. Se eu parecer estar decidindo no impulso, me diga isso com franqueza.</div>
+        </div>
+
+        <div class="footer">
+            <p>Criado por <a href="https://instagram.com/luccas2santos" target="_blank">@luccas2santos</a></p>
+            <a href="https://instagram.com/luccas2santos" target="_blank" class="cta-follow">Seguir no Instagram</a>
+        </div>
+    </div>
+
+    <script>
+        function copyPrompt() {
+            const el = document.getElementById('prompt-text');
+            const text = el.innerText;
+            navigator.clipboard.writeText(text).then(() => {
+                const btn = document.querySelector('.copy-btn');
+                btn.textContent = 'Copiado!';
+                btn.classList.add('copied');
+                setTimeout(() => {
+                    btn.textContent = 'Copiar prompt';
+                    btn.classList.remove('copied');
+                }, 2500);
+            });
+        }
+    </script>
+</body>
+</html>
